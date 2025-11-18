@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cilt Tipini Bul (Quick Test)</title>
+    <style>
+        /* CSS Kodları */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 500px; margin: 0 auto; padding: 20px; background-color: #fce4ec; }
+        h1 { color: #880e4f; text-align: center; margin-bottom: 25px; font-size: 1.8em; }
+        
+        .question-container { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: opacity 0.5s; }
+        .question-container h3 { color: #4a148c; margin-top: 0; font-size: 1.4em; min-height: 50px; }
+        .options label { display: block; margin-bottom: 15px; cursor: pointer; padding: 12px; border: 1px solid #e91e63; border-radius: 6px; transition: background 0.3s, transform 0.2s; background-color: #fff; }
+        .options label:hover { background-color: #f8bbd0; transform: translateY(-2px); }
+        .options input[type="radio"] { margin-right: 12px; transform: scale(1.1); }
+        
+        .navigation-buttons { display: flex; justify-content: space-between; margin-top: 25px; }
+        .navigation-buttons button, #restartButton { padding: 12px 20px; background-color: #e91e63; color: white; border: none; border-radius: 6px; font-size: 1em; cursor: pointer; transition: background-color 0.3s; width: 48%; }
+        .navigation-buttons button:hover, #restartButton:hover { background-color: #c2185b; }
+        #prevButton { background-color: #795548; } 
+        #prevButton:hover { background-color: #5d4037; }
+        
+        #result-container { margin-top: 30px; padding: 25px; border: 3px solid #ff4081; border-radius: 10px; background-color: #fff8e1; text-align: center; font-size: 1.3em; font-weight: bold; color: #333; }
+        #result-container strong { color: #d81b60; font-size: 1.5em; }
+        
+        /* KRİTİK DEĞİŞİKLİK: CSS ile tüm sayfaları gizleme kuralını KALDIRIYORUZ. 
+           Bunun yerine JavaScript'in sayfa yüklendikten sonra gizlemesini bekliyoruz. */
+        .question-page { display: block; } /* Başlangıçta görünür yapıyoruz. */
+
+        .product-table td { padding: 8px; border-bottom: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+    <h1>💖 Cilt Tipini Bul (Quick Test) ✨</h1>
+
+    <form id="quizForm">
+        
+        <div id="q1" class="question-page">
+            <div class="question-container">
+                <h3>1. Günün ortasında cildiniz nasıl görünür?</h3>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="Normal" required> A) Dengeli, ne çok yağlı ne çok kuru.</label>
+                    <label><input type="radio" name="q1" value="Yağlı" required> B) Sürekli parlar ve yağlı hissedilir.</label>
+                    <label><input type="radio" name="q1" value="Kuru" required> C) Gergin, mat ve pullanma eğilimi var.</label>
+                    <label><input type="radio" name="q1" value="Karma" required> D) Sadece T bölgem (alın, burun, çene) parlar, yanaklarım kuru.</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="q2" class="question-page">
+            <div class="question-container">
+                <h3>2. Yüzünüzü yıkadıktan sonra nasıl hissediyorsunuz?</h3>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="Normal" required> A) Rahat, gerginlik veya kaşıntı yok.</label>
+                    <label><input type="radio" name="q2" value="Yağlı" required> B) Birkaç saat içinde tekrar yağlanmaya başlar.</label>
+                    <label><input type="radio" name="q2" value="Kuru" required> C) Çok gergin ve hemen nemlendirici sürme ihtiyacı duyuyorum.</label>
+                    <label><input type="radio" name="q2" value="Hassas" required> D) Kızarır, hafif yanma veya kaşıntı olabilir.</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="q3" class="question-page">
+            <div class="question-container">
+                <h3>3. Gözeneklerinizin durumu nedir?</h3>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="Normal" required> A) Neredeyse hiç görünmezler.</label>
+                    <label><input type="radio" name="q3" value="Yağlı" required> B) Belirgin, geniş ve siyah noktalara yatkın.</label>
+                    <label><input type="radio" name="q3" value="Kuru" required> C) Çok küçükler veya hiç görünmezler.</label>
+                    <label><input type="radio" name="q3" value="Karma" required> D) Sadece T bölgemde belirginler.</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="q4" class="question-page">
+            <div class="question-container">
+                <h3>4. En sık karşılaştığınız cilt sorunu nedir?</h3>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="Normal" required> A) Nadiren sorun yaşarım.</label>
+                    <label><input type="radio" name="q4" value="Akneli" required> B) Sivilce, komedon ve akneler.</label>
+                    <label><input type="radio" name="q4" value="Kuru" required> C) Kuruluktan kaynaklanan dökülme ve gerginlik.</label>
+                    <label><input type="radio" name="q4" value="Hassas" required> D) Kızarıklık, yanma ve alerjik tepkiler.</label>
+                </div>
+            </div>
+        </div>
+        
+        <div id="q5" class="question-page">
+            <div class="question-container">
+                <h3>5. Yeni ürün kullandığınızda cildiniz genellikle nasıl tepki verir?</h3>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="Normal" required> A) Çoğu ürünü sorunsuz kullanırım.</label>
+                    <label><input type="radio" name="q5" value="Yağlı" required> B) Yağlı ürünler hemen sivilce veya komedon yapar.</label>
+                    <label><input type="radio" name="q5" value="Hassas" required> C) Çok çabuk kızarır, kaşınır veya yanma hissederim.</label>
+                    <label><input type="radio" name="q5" value="Kuru" required> D) Hafif ürünler yetersiz kalır, yoğun nemlendirici isterim.</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="q6" class="question-page">
+            <div class="question-container">
+                <h3>6. Cilt bakımında ana odağınız hangi konudur?</h3>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="Olgun" required> A) Kırışıklık, sıkılaştırma ve yaşlanma karşıtı bakım.</label>
+                    <label><input type="radio" name="q6" value="Yağlı" required> B) Yağlanmayı ve parlamayı kontrol altına almak.</label>
+                    <label><input type="radio" name="q6" value="Akneli" required> C) Sivilce ve akne oluşumunu engellemek.</label>
+                    <label><input type="radio" name="q6" value="Hassas" required> D) Hassasiyeti yatıştırmak ve kızarıklığı azaltmak.</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="q7" class="question-page">
+            <div class="question-container">
+                <h3>7. Makyaj yaptıktan sonra ne kadar dayanır?</h3>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="Normal" required> A) Gün boyu iyi kalır, az tazeleme gerekir.</label>
+                    <label><input type="radio" name="q7" value="Yağlı" required> B) Birkaç saat içinde makyaj erir ve yüzüm parlar.</label>
+                    <label><input type="radio" name="q7" value="Kuru" required> C) Makyaj, kuru bölgelerde pütür pütür durur.</label>
+                    <label><input type="radio" name="q7" value="Karma" required> D) T bölgemde bozulma olur, yanaklarım iyi kalır.</label>
+                </div>
+            </div>
+        </div>
+        
+        <div id="q8" class="question-page">
+            <div class="question-container">
+                <h3>8. Cildinizin dokusu (kalınlığı) genellikle nasıldır?</h3>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="Normal" required> A) Yumuşak ve esnektir.</label>
+                    <label><input type="radio" name="q8" value="Yağlı" required> B) Kalın ve gözenekli (portakal kabuğu gibi).</label>
+                    <label><input type="radio" name="q8" value="Kuru" required> C) İnce ve kolayca gerilir.</label>
+                    <label><input type="radio" name="q8" value="Karma" required> D) T bölgesi kalın, yanaklar incedir.</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="q9" class="question-page">
+            <div class="question-container">
+                <h3>9. Mevsim değişikliklerinden nasıl etkilenirsiniz?</h3>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="Normal" required> A) Çok az etkilenirim, her mevsimde dengelidir.</label>
+                    <label><input type="radio" name="q9" value="Yağlı" required> B) Yazın daha çok yağlanır, kışın bile sorun çıkarır.</label>
+                    <label><input type="radio" name="q9" value="Kuru" required> C) Kışın kuruluk ve gerginlik dayanılmaz olur.</label>
+                    <label><input type="radio" name="q9" value="Hassas" required> D) Sıcak/soğuk havadan hemen etkilenir, kolayca kızarır.</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="q10" class="question-page">
+            <div class="question-container">
+                <h3>10. Stres veya hormonal değişimler cildinizi nasıl etkiler?</h3>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="Normal" required> A) Nadiren küçük bir sivilce çıkar.</label>
+                    <label><input type="radio" name="q10" value="Akneli" required> B) Hemen sivilce ve iltihaplı akne patlamaları yaşarım.</label>
+                    <label><input type="radio" name="q10" value="Kuru" required> C) Kuruluk, kaşıntı ve gerginlik artar.</label>
+                    <label><input type="radio" name="q10" value="Karma" required> D) T bölgem yağlanır, yanaklarım kurur.</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="q11" class="question-page">
+            <div class="question-container">
+                <h3>11. Yüzünüzde sık sık kızarıklık, yanma hissi veya alerji olur mu?</h3>
+                <div class="options">
+                    <label><input type="radio" name="q11" value="Normal" required> A) Çok nadir, yanlış ürün kullanırsam.</label>
+                    <label><input type="radio" name="q11" value="Hassas" required> B) Çok sık; baharat, sıcak/soğuk veya alkol bile etkiler.</label>
+                    <label><input type="radio" name="q11" value="Kuru" required> C) Kuruluk çok arttığında ve gergin olduğunda olur.</label>
+                    <label><input type="radio" name="q11" value="Yağlı" required> D) Sadece aşırı yağlı dönemlerde hafif kızarıklık. </label>
+                </div>
+            </div>
+        </div>
+
+        <div id="q12" class="question-page">
+            <div class="question-container">
+                <h3>12. Kırışıklık veya sarkma gibi yaşlanma belirtileri ana endişeniz midir?</h3>
+                <div class="options">
+                    <label><input type="radio" name="q12" value="Olgun" required> A) Evet, sıkılaştırma ve kırışıklık azaltma temel önceliğim.</label>
+                    <label><input type="radio" name="q12" value="Akneli" required> B) Hayır, ana endişem sivilce/akne ve lekeler.</label>
+                    <label><input type="radio" name="q12" value="Kuru" required> C) Hayır, ana endişem kuruluk ve gerginlik.</label>
+                    <label><input type="radio" name="q12" value="Karma" required> D) Hayır, ana endişem dengesizlik ve T bölgesi yağlanması.</label>
+                </div>
+            </div>
+        </div>
+        
+        <div id="quiz-navigation" style="display: none;">
+             <p id="page-indicator" style="text-align: center; color: #4a148c; font-weight: bold; margin-bottom: 10px;"></p>
+            <div class="navigation-buttons">
+                <button type="button" id="prevButton" disabled>Geri</button>
+                <button type="button" id="nextButton">İleri</button>
+            </div>
+        </div>
+        
+    </form>
+
+    <div id="result-container" style="display: none;">
+        </div>
+
+    <script>
+        // JavaScript Kodları
+        const totalQuestions = 12;
+        let currentPage = 1;
+        const quizForm = document.getElementById('quizForm');
+        const nextButton = document.getElementById('nextButton');
+        const prevButton = document.getElementById('prevButton');
+        const resultContainer = document.getElementById('result-container');
+        const pageIndicator = document.getElementById('page-indicator');
+        const quizNavigation = document.getElementById('quiz-navigation');
+        const allPages = document.querySelectorAll('.question-page');
+
+        // Ürün Önerileri Veri Yapısı (Aynı kaldı)
+        const recommendations = {
+            'Normal': {
+                desc: "Cildiniz dengede ve sağlıklı görünüyor! Rutininizi sade tutmalısınız.",
+                products: [
+                    "**Temizleyici:** PlaySkin Nazik Temizleme Sütü (Dengeyi korur)",
+                    "**Nemlendirici:** Revcell Hydra Comfort Cream (Hafif nem)",
+                    "**Ekstra:** Geniş Spektrumlu SPF 30+ (Koruma amaçlı OLMAZSA OLMAZ)"
+                ]
+            },
+            'Yağlı': {
+                desc: "Cildiniz parlak görünümlü ve sebum üretimi yüksek. Parlamayı kontrol altına alacak tedavi edici ürünlere ihtiyacınız var.",
+                products: [
+                    "**Temizleyici:** PlaySkin Yağ Kontrol Jeli (Arındırıcı Temizleme)",
+                    "**Serum:** Casmara Purifying Serum (Yağ dengeleme ve arındırma)",
+                    "**Ekstra:** Casmara Arındırıcı Peel-Off Maskeler (Haftalık Gözenek Temizliği)"
+                ]
+            },
+            'Kuru': {
+                desc: "Cildiniz gergin ve pul pul dökülmeye eğilimli. Cilt bariyerinizi onaracak ve derinlemesine nem sağlayacak ürünler temel ihtiyacınızdır.",
+                products: [
+                    "**Temizleyici:** Revcell Comfort Cleansing Milk (Bariyeri bozmaz)",
+                    "**Serum:** PlaySkin Hyaluronik Asit Serumu (Yoğun nem)",
+                    "**Nemlendirici:** Casmara Infinity Cream (Yoğun besleyici ve onarıcı krem)"
+                ]
+            },
+            'Karma': {
+                desc: "T bölgeniz yağlı, yanaklarınız ise kuru/normal. Farklı bölgeler için dengeleyici ve hedefe yönelik ürünler kullanmalısınız.",
+                products: [
+                    "**Serum (T Bölgesi):** Casmara Shine Stop Serum (Yağ kontrolü)",
+                    "**Nemlendirici (Yanaklar):** Revcell Aqua Gel Nemlendirici (Yanakları yormayan hafif nem)",
+                    "**Temizleyici:** PlaySkin Gentle Cleansing Gel (İki bölgeye de uygun nazik arındırma)"
+                ]
+            },
+            'Hassas': {
+                desc: "Cildiniz kızarıklık ve yanmaya yatkın. Tahrişi önleyecek, yatıştırıcı ve bariyer güçlendirici ürünlere odaklanmalısınız.",
+                products: [
+                    "**Temizleyici:** Revcell Comfort Cleansing Milk (Tahriş etmez)",
+                    "**Serum:** PlaySkin Yatıştırıcı Serum (Kızarıklık azaltma)",
+                    "**Nemlendirici:** Casmara Sensations Line Kremi (Yatıştırıcı ve bariyer destekleyici)"
+                ]
+            },
+            'Olgun': {
+                desc: "Ana odağınız kırışıklık azaltma ve sıkılaştırma. Kolajen üretimini ve hücresel yenilenmeyi destekleyen aktif içeriklere ihtiyacınız var.",
+                products: [
+                    "**Serum (Yenilenme):** PlaySkin Retinol veya Peptit Serumu",
+                    "**Nemlendirici:** Casmara Infinity Kremi (Kırışıklık karşıtı yoğun bakım)",
+                    "**Ekstra:** Casmara Reaffirming Peel-Off Maskeler (Sıkılaştırma amaçlı)"
+                ]
+            },
+            'Akneli': {
+                desc: "Cildinizde aktif sivilce ve akne problemleri mevcut. İltihabı kurutacak ve yeni akne oluşumunu engelleyecek tedavi edici ürünlere ihtiyacınız var.",
+                products: [
+                    "**Temizleyici:** PlaySkin Akne Karşıtı Temizleme Jeli (Bakteri kontrolü)",
+                    "**Serum (Tedavi):** Casmara Purifying Serum (İltihap kurutma)",
+                    "**Ekstra:** PlaySkin Kil Maskesi (Lokal kurutma ve arındırma)"
+                ]
+            }
+        };
+
+        // ÜRÜN LİSTESİNİ GÖSTEREN FONKSİYON (AŞAMA 2)
+        window.showProductRecommendations = function(topType) {
+            const currentRec = recommendations[topType];
+            
+            let productTable = `<br><h3>💖 Size Özel İhtiyaca Yönelik Ürünler:</h3>`;
+            productTable += `<p style="font-size: 0.9em; margin-bottom: 15px;">Cildinizin ihtiyaç duyduğu bileşenleri doğru ürünlerle tamamlayarak bakım rutininizde fark yaratın. Salonumuzda kullandığımız ve önerdiğimiz ürünler:</p>`;
+            productTable += `<table class="product-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95em;">`;
+            
+            currentRec.products.forEach(item => {
+                const parts = item.split(':'); 
+                productTable += `<tr><td style="padding: 8px; border-bottom: 1px solid #eee; width: 35%; font-weight: bold; color: #d81b60;">${parts[0].trim()}:</td><td style="padding: 8px; border-bottom: 1px solid #eee;">${parts[1].trim()}</td></tr>`;
+            });
+            
+            productTable += `</table>`;
+            
+            productTable += `<br><button type="button" style="background-color: #ff69b4; color: white; padding: 12px; border: none; border-radius: 6px; cursor: pointer; width: 100%; font-size: 1.1em; margin-bottom: 10px;" onclick="window.location.href='[RANDVU_LINKI]'">Detaylı Analiz ve Randevu İçin Tıklayın!</button>`;
+
+            document.getElementById('showProductsButton').style.display = 'none'; 
+            document.getElementById('product-list-area').innerHTML = productTable;
+            document.getElementById('product-list-area').style.display = 'block';
+        }
+
+
+        // Soru Görüntüleme Fonksiyonu
+        function showPage(pageIndex) {
+            allPages.forEach((page, index) => {
+                // Sadece mevcut soruyu göster, diğerlerini gizle
+                page.style.display = (index + 1 === pageIndex) ? 'block' : 'none';
+            });
+            
+            prevButton.disabled = pageIndex === 1;
+            
+            if (pageIndex === totalQuestions) {
+                nextButton.textContent = 'Sonucu Gör';
+            } else {
+                nextButton.textContent = 'İleri';
+            }
+
+            if (pageIndex <= totalQuestions) {
+                 pageIndicator.textContent = `Soru ${pageIndex} / ${totalQuestions}`;
+            }
+
+            quizNavigation.style.display = 'flex'; 
+            resultContainer.style.display = 'none';
+        }
+
+        // Sonuçları Hesaplama Fonksiyonu (AŞAMA 1)
+        function calculateResults() {
+            const results = {};
+            
+            for (let i = 1; i <= totalQuestions; i++) {
+                const qName = 'q' + i;
+                const selected = quizForm.elements[qName].value;
+                if (!selected) {
+                    alert('Lütfen tüm soruları cevaplayın!');
+                    return;
+                }
+                results[selected] = (results[selected] || 0) + 1;
+            }
+
+            let topType = '';
+            let maxScore = -1;
+
+            for (const type in results) {
+                if (results[type] > maxScore) {
+                    maxScore = results[type];
+                    topType = type;
+                }
+            }
+            
+            const currentRec = recommendations[topType];
+
+            // AŞAMA 1: Cilt Tipi ve İzin İsteme Butonu
+            let resultMessage = `✅ Tebrikler! Test sonuçlarına göre en olası cilt tipiniz: <strong>${topType}</strong>.`;
+            resultMessage += `<br><br>${currentRec.desc}`;
+            
+            // Ürünleri Göster Butonu
+            resultMessage += `<br><br><button id="showProductsButton" type="button" 
+                                style="background-color: #4CAF50; color: white; padding: 12px; border: none; border-radius: 6px; cursor: pointer; width: 100%; font-size: 1.1em; transition: background-color 0.3s;" 
+                                onmouseover="this.style.backgroundColor='#45a049'" onmouseout="this.style.backgroundColor='#4CAF50'"
+                                onclick="showProductRecommendations('${topType}')">
+                                Size Özel Ürünleri Tanımak İster misiniz?
+                             </button>`;
+
+            // AŞAMA 2: Ürün listesi için boş ve gizli alan
+            resultMessage += `<div id="product-list-area" style="display: none;"></div>`;
+            
+            // Testi Tekrar Başlat Butonu
+            resultMessage += `<br><button type="button" id="restartButton" onclick="location.reload()" 
+                                style="margin-top: 15px; width: 100%;">
+                                Testi Tekrar Başlat
+                             </button>`;
+
+
+            document.getElementById('result-container').innerHTML = resultMessage;
+            resultContainer.style.display = 'block';
+            quizNavigation.style.display = 'none'; 
+        }
+
+        // İleri Butonu İşlevi
+        nextButton.addEventListener('click', () => {
+            const currentQuestionName = 'q' + currentPage;
+            const isAnswered = quizForm.elements[currentQuestionName].value !== undefined && quizForm.elements[currentQuestionName].value !== '';
+            
+            if (!isAnswered) {
+                alert('Lütfen bu soruyu cevaplayın.');
+                return;
+            }
+
+            if (currentPage < totalQuestions) {
+                currentPage++;
+                showPage(currentPage);
+            } else if (currentPage === totalQuestions) {
+                calculateResults(); 
+            }
+        });
+
+        // Geri Butonu İşlevi
+        prevButton.addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                showPage(currentPage);
+            }
+        });
+
+        // KRİTİK BAŞLANGIÇ: Sayfa yüklendikten sonra ilk soruyu gösterir ve diğerlerini gizler.
+        window.onload = function() {
+            // Tüm sayfalar başlangıçta görünür olduğu için, önce hepsini gizle (1. hariç)
+            allPages.forEach((page, index) => {
+                 page.style.display = (index === 0) ? 'block' : 'none';
+            });
+            // İlk soruyu doğru şekilde göster ve navigasyonu başlat.
+            showPage(1);
+        };
+
+    </script>
+
+</body>
+</html>
